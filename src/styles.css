@@ -166,6 +166,15 @@
     letter-spacing: -0.015em;
   }
 
+  /* Phase 3: Mobile-optimized hero headline — compact clamp + tighter line-height */
+  @media (max-width: 767px) {
+    .hero-headline-mobile {
+      font-size: clamp(1.6rem, 1.2rem + 3.5vw, 2.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+  }
+
   .home-hero-headline {
     color: #f5e7c2;
     text-shadow:
@@ -216,7 +225,12 @@
 }
 
 @utility section-y {
-  padding-block: 3.5rem;
+  /* Phase 4: ~55% of desktop on mobile — premium feel without excess whitespace */
+  padding-block: 2.25rem;
+
+  @media (min-width: 640px) {
+    padding-block: 3rem;
+  }
 
   @media (min-width: 1024px) {
     padding-block: 5rem;
@@ -322,7 +336,6 @@
     opacity: 0.95;
     animation: home-logo-pulse 7s ease-in-out infinite;
   }
-
   .home-logo-shimmer {
     position: absolute;
     inset: -8% -6%;
@@ -353,6 +366,8 @@
     pointer-events: none;
     opacity: 0.6;
     animation: hero-glow-pulse 9s ease-in-out infinite;
+    /* Phase 6: GPU-composite only */
+    will-change: transform, opacity;
   }
 
   .hero-glow-a {
@@ -410,6 +425,7 @@
     background: linear-gradient(120deg, transparent 0%, oklch(1 0 0 / 0.12) 48%, transparent 100%);
     transform: translateX(-100%);
     animation: glass-shimmer 6s ease-in-out infinite;
+    will-change: transform;
   }
 
   .premium-btn {
@@ -477,6 +493,7 @@
     box-shadow: 0 0 22px oklch(0.79 0.12 82 / 0.38);
     opacity: 0.9;
     animation: float-particle 9s ease-in-out infinite;
+    will-change: transform, opacity;
   }
 
   @keyframes float-particle {
@@ -845,6 +862,47 @@
 /* Universal smooth transition */
 .smooth-transition {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   PHASE 6 — PERFORMANCE: Mobile animation optimisation
+   Reduces expensive blur/filter work on mobile to keep
+   60fps scrolling. Desktop effects remain fully intact.
+   ============================================================ */
+
+@media (max-width: 767px) {
+  /* Slow down heavy glow animations — fewer repaints */
+  .hero-glow,
+  .hero-glow-a,
+  .hero-glow-b,
+  .hero-glow-c,
+  .page-header-glow,
+  .page-header-sheen {
+    animation-duration: 14s;
+    filter: blur(70px); /* reduced from 90-110px */
+  }
+
+  /* Reduce shimmer frequency */
+  .glass-shimmer {
+    animation-duration: 10s;
+  }
+
+  .home-logo-shimmer {
+    animation-duration: 14s;
+  }
+
+  /* Slightly lighter backdrop-filter on mobile */
+  .glass-panel,
+  .glass-badge,
+  .glass-strip {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  /* Prevent page-level horizontal overflow on all screen widths */
+  body {
+    overflow-x: hidden;
+  }
 }
 
 /* UTILITY FOR REMOVING MOTION */

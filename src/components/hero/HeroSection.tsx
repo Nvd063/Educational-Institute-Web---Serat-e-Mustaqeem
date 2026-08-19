@@ -47,7 +47,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="hero-section relative isolate min-h-[92vh] overflow-hidden bg-[#071a32] text-navy-foreground"
+      className="hero-section relative isolate overflow-hidden bg-[#071a32] text-navy-foreground"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <motion.div
@@ -111,10 +111,10 @@ export function HeroSection() {
         ))}
       </div>
 
-      <div className="container-page relative z-10 grid min-h-[92vh] items-center gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
+      <div className="container-page relative z-10 grid min-h-[auto] items-center gap-8 py-12 sm:min-h-[92vh] sm:gap-12 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-28">
         {/* Content — glass panel */}
         <motion.div style={{ y: contentY }} className="relative">
-          <div className="glass-panel hero-glass relative max-w-2xl p-6 sm:p-8 lg:p-10">
+          <div className="glass-panel hero-glass relative max-w-2xl p-5 sm:p-8 lg:p-10">
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-60"
@@ -126,12 +126,13 @@ export function HeroSection() {
               initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="brand-ribbon mb-6 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-navy/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold backdrop-blur-sm"
+              className="brand-ribbon mb-4 sm:mb-6 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-navy/30 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold backdrop-blur-sm"
             >
               <MapPin className="size-3.5" /> Premier Campus · Since {site.established}
             </motion.p>
 
-            <h1 className="font-heading text-[clamp(2.25rem,1.6rem+2.8vw,3.75rem)] leading-[1.08] tracking-[-0.02em] text-navy-foreground">
+            {/* Phase 3: mobile-optimised headline via hero-headline-mobile class */}
+            <h1 className="hero-headline-mobile font-heading text-[clamp(2.25rem,1.6rem+2.8vw,3.75rem)] leading-[1.08] tracking-[-0.02em] text-navy-foreground">
               {words.map((word, i) => (
                 <motion.span
                   key={word}
@@ -157,7 +158,7 @@ export function HeroSection() {
               initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.55 }}
-              className="mt-6 max-w-xl text-lg leading-relaxed text-navy-foreground/82"
+              className="mt-4 sm:mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-navy-foreground/82"
             >
               Sirat-e-Mustaqeem Educational System provides a complete Islamic education from Play
               Group through Matriculation on one campus. We meaningfully nurture young minds through
@@ -169,7 +170,7 @@ export function HeroSection() {
               initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.68 }}
-              className="hero-motto mt-5 flex flex-wrap items-center gap-3"
+              className="hero-motto mt-4 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-3"
             >
               {['Iman', 'Ilm', 'Akhlaq'].map((item) => (
                 <span
@@ -185,7 +186,7 @@ export function HeroSection() {
               initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.65 }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-5 sm:mt-8 flex flex-wrap gap-2 sm:gap-3"
             >
               <LinkButton to="/admissions" size="lg" variant="gold" className="premium-btn">
                 Admissions Procedure
@@ -204,7 +205,7 @@ export function HeroSection() {
               initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.75 }}
-              className="mt-10 grid max-w-lg grid-cols-3 gap-6 border-t border-navy-foreground/12 pt-6"
+              className="mt-6 sm:mt-10 grid max-w-lg grid-cols-3 gap-3 sm:gap-6 border-t border-navy-foreground/12 pt-4 sm:pt-6"
             >
               {[
                 { k: "Education Stream", v: "Play Group – Matric" },
@@ -222,19 +223,17 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Hero image composition */}
+        {/* Hero image composition — Phase 3: reduced on mobile */}
         <motion.div
           style={{ y: imageY, x: parallaxX }}
-          className="relative mx-auto w-full max-w-xl lg:mx-0 lg:justify-self-end"
+          className="relative mx-auto w-full max-w-sm sm:max-w-xl lg:mx-0 lg:justify-self-end"
         >
           <motion.div style={{ y: parallaxY }} className="hero-image-wrap group">
-            {/* Enhanced ambient glow behind image - more prominent */}
             <div
               aria-hidden="true"
               className="absolute -inset-8 rounded-[2rem] bg-gradient-to-br from-gold/30 via-royal/20 to-gold/10 blur-3xl opacity-80"
             />
 
-            {/* Subtle glow aura around logo */}
             <motion.div
               aria-hidden="true"
               className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-gold/15 to-royal/10 blur-xl opacity-70"
@@ -260,7 +259,6 @@ export function HeroSection() {
                 className="hero-image relative z-[1] aspect-[4/5] w-full object-cover object-center sm:aspect-[5/6]"
               />
 
-              {/* Glass overlay strip */}
               <div className="glass-strip absolute inset-x-4 bottom-4 z-[2] rounded-xl px-4 py-3 sm:inset-x-5 sm:bottom-5 sm:px-5 sm:py-4">
                 <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-gold">
                   العلم نور
@@ -270,7 +268,6 @@ export function HeroSection() {
                 </p>
               </div>
 
-              {/* Vignette & edge fade */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-navy/70 via-transparent to-navy/20"
@@ -281,7 +278,7 @@ export function HeroSection() {
               />
             </div>
 
-            {/* Floating badges */}
+            {/* Floating badges — hidden on mobile, visible sm+ */}
             <div className="glass-badge absolute -left-2 top-[18%] z-[4] hidden sm:block lg:-left-6">
               <span className="text-[0.65rem] uppercase tracking-[0.14em] text-gold">Faith</span>
               <span className="mt-0.5 block font-heading text-sm font-semibold text-navy-foreground">
