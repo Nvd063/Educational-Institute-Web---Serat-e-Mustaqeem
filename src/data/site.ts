@@ -110,23 +110,23 @@ export const navGroups: NavGroup[] = [
   },
 ];
 
-export const footerNavigation: { title: string; items: NavItem[] }[] = [
+export const footerNavigation: { title: string; items: { label: string; to: string; hash?: string }[] }[] = [
   {
     title: "Institution",
     items: [
       { label: "About Our School", to: "/about" },
-      { label: "Mission & Vision", to: "/syllabus#mission-vision" },
-      { label: "Honours & Achievements", to: "/syllabus#achievements" },
-      { label: "School Policies", to: "/syllabus#policies" },
+      { label: "Mission & Vision", to: "/mission-vision" },
+      { label: "Honours & Achievements", to: "/achievements" },
+      { label: "School Policies", to: "/policies" },
     ],
   },
   {
     title: "Tarbiyah & Academics",
     items: [
-      { label: "Curriculum Syllabus", to: "/syllabus#syllabus" },
-      { label: "Daily Schedule", to: "/syllabus#schedule" },
-      { label: "Evaluations & Results", to: "/syllabus#results" },
-      { label: "Student Life", to: "/syllabus#students" },
+      { label: "Curriculum Syllabus", to: "/syllabus", hash: "syllabus" },
+      { label: "Daily Schedule", to: "/schedule" },
+      { label: "Evaluations & Results", to: "/results" },
+      { label: "Student Life", to: "/students" },
     ],
   },
   {

@@ -150,7 +150,7 @@ export function Navbar() {
             onClick={() => setIsSearchOpen(true)}
             className="btn-lightening-glimpse inline-flex size-9 items-center justify-center rounded-md border border-navy/20 bg-card text-navy hover:bg-secondary hover:text-navy cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-royal"
           >
-            <Search className="size-4.5" />
+            <Search className="size-4" />
           </button>
           <LinkButton to="/admissions" size="sm" variant="gold">
             Apply for Admission

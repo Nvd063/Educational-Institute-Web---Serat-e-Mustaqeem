@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -35,7 +33,6 @@ import { Counter } from "../components/common/Counter";
 import { GoldenIslamicBackground } from "../components/effects/GoldenIslamicBackground";
 import { site } from "../data/site";
 import lockup from "../assets/lockup.jpeg";
-import crest from "../assets/crest.jpeg";
 
 export const Route = createFileRoute("/")({
   head: () => ({

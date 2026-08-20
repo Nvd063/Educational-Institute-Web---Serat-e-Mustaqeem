@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowUp } from "lucide-react";
@@ -48,7 +46,7 @@ export function ScrollProgressRing({
 
   // Update scroll progress
   useEffect(() => {
-    const unsubscribe = scrollYProgress.onChange((value) => {
+    const unsubscribe = scrollYProgress.on("change", (value) => {
       setScrollProgress(value);
       // Show ring when user has scrolled down
       setIsVisible(value > 0.01);

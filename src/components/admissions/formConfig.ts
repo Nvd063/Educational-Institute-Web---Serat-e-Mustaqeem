@@ -37,22 +37,22 @@ export const defaultValues: AdmissionFormValues = {
 
   guardianName: "",
   relationship: "Father",
-  guardianCnic: "42101-1234567-9",
-  guardianOccupation: "Textile Business Owner",
-  guardianPhone: "+92 321 4567890",
+  guardianCnic: "",
+  guardianOccupation: "",
+  guardianPhone: "",
 
-  classApplyingFor: "Class IX",
-  previousSchool: "Sirat-e-Mustaqeem Educational System, Karachi",
-  lastClassPassed: "Class VIII",
-  lastPercentage: "87",
-  boardOrSystem: "Board of Secondary Education Karachi (BSEK)",
+  classApplyingFor: "",
+  previousSchool: "",
+  lastClassPassed: "",
+  lastPercentage: "",
+  boardOrSystem: "",
 
-  addressLine: "House 24, Block 7, Gulshan-e-Iqbal",
-  city: "Karachi",
-  province: "Sindh",
-  postalCode: "75300",
-  emergencyContact: "+92 333 7654321",
-  message: "Applying for Class IX (Science group) for the upcoming academic session.",
+  addressLine: "",
+  city: "",
+  province: "",
+  postalCode: "",
+  emergencyContact: "",
+  message: "",
 };
 
 export const provinces = [

@@ -39,10 +39,10 @@ export default {
         },
 
         // Custom Colors
-        royal: "var(--royal-blue)",
-        navy: "var(--navy-blue)",
-        "navy-foreground": "var(--navy-blue-foreground)",
-        gold: "var(--gold-primary)",
+        royal: "var(--royal)",
+        navy: "var(--navy)",
+        "navy-foreground": "var(--navy-foreground)",
+        gold: "var(--gold)",
         surface: "var(--surface)",
       },
       borderRadius: {
