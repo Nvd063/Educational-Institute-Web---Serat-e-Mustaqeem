@@ -9,7 +9,7 @@ interface ChatMessage {
 }
 
 // Using Gemini Interactions API with current supported model
-const GEMINI_MODEL = "gemini-2.0-flash";
+const GEMINI_MODEL = "gemini-3.6-flash";
 
 const getFriendlyApiError = (status: number, payload?: any) => {
   const apiMessage = payload?.error?.message || payload?.error?.status || "The AI service rejected the request.";
@@ -79,8 +79,8 @@ export const askSiratAI = createServerFn({ method: "POST" })
 
     let lastError: { status?: number; message?: string; payload?: any } | null = null;
 
-    // Use Interactions API v1 endpoint with current model
-    const url = `https://generativelanguage.googleapis.com/v1/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+    // Use Interactions API v1beta endpoint with current model
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
 
     try {
       const response = await fetch(url, {

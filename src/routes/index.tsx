@@ -313,27 +313,27 @@ function HomePage() {
             <p className="sm:hidden mt-3 text-sm text-navy-foreground/80 leading-relaxed">
               Sirat-e-Mustaqeem provides Islamic and academic education from Play Group to Matriculation, nurturing faith, character, and excellence.
             </p>
-            {/* Phase 3: reduced button gap on mobile */}
-            <div className="mt-4 sm:mt-8 flex flex-wrap gap-2 sm:gap-3">
-              <LinkButton to="/admissions" size="lg" variant="gold">
+            {/* Phase 3: reduced button gap on mobile — grid forces both buttons onto one row */}
+            <div className="mt-4 sm:mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+              <LinkButton to="/admissions" size="lg" variant="gold" className="justify-center text-center">
                 Admissions Procedure
               </LinkButton>
               <LinkButton
                 to="/syllabus"
                 size="lg"
-                className="border border-navy-foreground/30 bg-transparent text-navy-foreground hover:bg-navy-foreground/10"
+                className="justify-center text-center border border-navy-foreground/30 bg-transparent text-navy-foreground hover:bg-navy-foreground/10"
               >
                 Tarbiyah Curriculum
               </LinkButton>
             </div>
             {/* Phase 3: reduced top spacing before stats dl */}
-            <dl className="mt-6 sm:mt-10 grid max-w-lg grid-cols-3 gap-3 sm:gap-6 border-t border-navy-foreground/15 pt-4 sm:pt-6">
+            <dl className="mt-5 sm:mt-10 grid max-w-lg grid-cols-3 gap-3 sm:gap-6 border-t border-navy-foreground/15 pt-4 sm:pt-6">
               {[
-                { k: "Education Stream", v: "Play Group – Matric" },
-                { k: "Tarbiyah Cap", v: "28 students" },
-                { k: "Board Affiliation", v: "Board of Secondary Education" },
+                { k: "Education Stream", v: "Play Group – Matric",          order: "order-1" },
+                { k: "Tarbiyah Cap",     v: "28 students",                  order: "order-3 sm:order-2" },
+                { k: "Board Affiliation",v: "Board of Secondary Education", order: "order-2 sm:order-3" },
               ].map((item) => (
-                <div key={item.k}>
+                <div key={item.k} className={item.order}>
                   <dt className="text-xs uppercase tracking-[0.14em] text-navy-foreground/55">
                     {item.k}
                   </dt>
@@ -528,8 +528,12 @@ function HomePage() {
               className="absolute left-0 right-0 top-6 hidden h-px bg-border md:block"
             />
             {journey.map((s, i) => (
-              <Reveal key={s.step} delay={i * 0.08}>
-                <li className="relative list-none">
+              <Reveal
+                key={s.step}
+                delay={i * 0.08}
+                className={i === 4 ? "col-span-2 flex justify-center sm:col-span-1 sm:block sm:justify-start" : ""}
+              >
+                <li className={`relative list-none${i === 4 ? " w-1/2 sm:w-auto" : ""}`}>
                   <Link to={s.to} className="group block text-center md:text-left">
                     <span className="relative z-10 inline-flex size-10 sm:size-12 items-center justify-center rounded-full border border-border bg-card text-royal shadow-card transition-colors duration-300 group-hover:border-navy group-hover:bg-navy group-hover:text-gold">
                       <s.icon className="size-4 sm:size-5" />
